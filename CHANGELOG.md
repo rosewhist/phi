@@ -11,6 +11,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Added
 
 - **/init**: investigates the repository and writes an `AGENTS.md` project-context file; an existing one is refined, not replaced
+- **Built-in skills**: skills can now ship inside the binary (`internal/skills/builtin/`)
+  and are seeded into `~/.phi/skills` on startup. Existing files are never
+  overwritten, so edits to a shipped skill survive upgrades and a deleted file
+  comes back. The first one is `kp-pipeline`: turns course material (PPTX decks,
+  scanned PDF textbooks) plus a knowledge-point list into a Markdown
+  knowledge-point ↔ page mapping table and per-chapter structured descriptions
+  (local OCR, KaTeX-checked formulas, figures/tables attached under the matching
+  attribute, one sub-agent per chapter).
 
 ### Removed
 

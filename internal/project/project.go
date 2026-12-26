@@ -6,6 +6,8 @@ import (
 	"os/exec"
 	"path/filepath"
 
+	"github.com/pulseaiclub/phi/internal/debuglog"
+	"github.com/pulseaiclub/phi/internal/skills"
 	"github.com/pulseaiclub/phi/internal/util/platform"
 )
 
@@ -135,6 +137,12 @@ func ensureGlobalDirs(global GlobalLayout) error {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			return fmt.Errorf("create directory %q: %w", dir, err)
 		}
+	}
+	// Seed the skills that ship inside the binary (e.g. kp-pipeline) into
+	// ~/.phi/skills so they show up in every project. Best effort: a read-only
+	// or full disk must not stop a session from starting.
+	if err := skills.SeedBuiltinSkills(global.SkillsDir()); err != nil {
+		debuglog.Handle(fmt.Errorf("seed builtin skills: %w", err))
 	}
 	return nil
 }

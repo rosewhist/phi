@@ -40,7 +40,7 @@
 | `internal/llm/gemini/` | Google Gemini LLM API client |
 | `internal/llm/openai/` | OpenAI-compatible `/chat/completions` client |
 | `internal/llm/openai/responses/` | OpenAI Responses API (`/v1/responses`) client |
-| `internal/skills/`       | Loads and parses `SKILL.md` files from skill directories |
+| `internal/skills/`       | Loads and parses `SKILL.md` files from skill directories; `builtin/` holds the skills compiled into the binary and seeded into `~/.phi/skills` on startup |
 | `internal/project/`      | Workspace layout and config                    |
 | `internal/project/model/` | Built-in model presets + request interceptors |
 | `internal/project/model/cmd/modelgen/` | CLI generator syncing built-in preset specs from `models.dev` into `specs_gen.go` |
