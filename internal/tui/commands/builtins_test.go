@@ -163,6 +163,8 @@ func TestNewBuiltinRegistry_RegistersDomains(t *testing.T) {
 	assert.Equal(t, "/diff ", b.Registry.LookupInsert("diff"))
 	assert.Equal(t, "/init", b.Registry.LookupInsert("init"))
 	assert.NotNil(t, b.Init)
+	assert.Equal(t, "/kp ", b.Registry.LookupInsert("kp"))
+	assert.NotNil(t, b.Kp)
 
 	ctx := NewContext(bus)
 	paletteCmds := b.Registry.BuildPalette(ctx)
@@ -171,6 +173,7 @@ func TestNewBuiltinRegistry_RegistersDomains(t *testing.T) {
 		ids[c.ID] = true
 	}
 	assert.True(t, ids["settings-model"])
+	assert.True(t, ids["kp-pipeline"], "the kp-pipeline entry must reach the Ctrl+K palette")
 	assert.True(t, ids["settings-theme"])
 	assert.True(t, ids["settings-agents"])
 	assert.True(t, ids["extensions"])

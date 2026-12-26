@@ -17,6 +17,22 @@ description: 把课程资料（PPTX / 扫描件 PDF 教材）按「知识点清�
 cd ~/.phi/skills/kp-pipeline/scripts
 ```
 
+## 怎么触发
+
+用户在 TUI 里可以直接用菜单/命令触发，不必手敲脚本：
+
+| 入口 | 作用 |
+| --- | --- |
+| `/kp` | 走整套流程：先 doctor，再映射表、再逐章描述 |
+| `/kp doctor` | 只查环境（Python 依赖 / node / 本地 OCR CLI / 课件目录） |
+| `/kp mapping` | 只出知识点—材料—页码映射表 |
+| `/kp chapter 4` | 第 4 章的结构化描述（内容交给子 agent） |
+| `/kp all` | 映射表 + 所有已登记章节 |
+| Ctrl+K → `kp-pipeline` | 上面几项的子菜单（"run one chapter…" 会把 `/kp chapter ` 填进输入框等章节号） |
+
+这些命令只是把上面的脚本按顺序跑起来，并用「attach skill」让本文件先被读到；
+真正干活的方式和下面写的一样。
+
 ## 先查环境（每次开工前跑一次）
 
 ```bash

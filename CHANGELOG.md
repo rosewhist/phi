@@ -11,6 +11,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Added
 
 - **/init**: investigates the repository and writes an `AGENTS.md` project-context file; an existing one is refined, not replaced
+- **`/kp` and the `kp-pipeline` palette row**: the built-in kp-pipeline skill is
+  reachable from the menus — `/kp [doctor|mapping|chapter N|all]` in the slash
+  picker, and Ctrl+K → `kp-pipeline` with the runnable jobs as a submenu. The
+  command attaches the skill and submits the job as a normal agent turn.
 - **Built-in skills**: skills can now ship inside the binary (`internal/skills/builtin/`)
   and are seeded into `~/.phi/skills` on startup. Existing files are never
   overwritten, so edits to a shipped skill survive upgrades and a deleted file
